@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ЛанчBox — собрать ланч</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="lunch.css">
+  <link rel="stylesheet" href="print.css" media="print">
+</head>
+<body>
+  <header>
+    <h1>ЛанчBox</h1>
+    <nav class="nav">
+      <a class="nav__link" href="index.html">Главная</a>
+      <a class="nav__link active" href="lunch.html">Собрать ланч</a>
+      <a class="nav__link" href="index.html#contacts">Контакты</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="menu-section">
+      <h2>Выберите суп</h2>
+      <div class="filters" data-category="soup"></div>
+      <div class="dishes" data-category="soup"></div>
+    </section>
+
+    <section class="menu-section">
+      <h2>Выберите главное блюдо</h2>
+      <div class="filters" data-category="main"></div>
+      <div class="dishes" data-category="main"></div>
+    </section>
+
+    <section class="menu-section">
+      <h2>Выберите салат или стартер</h2>
+      <div class="filters" data-category="salad"></div>
+      <div class="dishes" data-category="salad"></div>
+    </section>
+
+    <section class="menu-section">
+      <h2>Выберите напиток</h2>
+      <div class="filters" data-category="drink"></div>
+      <div class="dishes" data-category="drink"></div>
+    </section>
+
+    <section class="menu-section">
+      <h2>Выберите десерт</h2>
+      <div class="filters" data-category="dessert"></div>
+      <div class="dishes" data-category="dessert"></div>
+    </section>
+
+    <section class="order">
+      <h2>Сделать заказ</h2>
+      <form class="order__form" action="https://httpbin.org/post" method="POST">
+        <div class="order__block">
+          <h3 class="order__title">Ваш заказ</h3>
+          <div id="order">
+            <p class="order__empty">Ничего не выбрано</p>
+          </div>
+          <div class="order__total" id="order-total" hidden>
+            <p>Стоимость заказа: <strong id="total">0</strong> ₽</p>
+          </div>
+
+          <label class="order__label" for="comment">Комментарий</label>
+          <textarea class="order__input order__textarea" id="comment" name="comment" rows="4"></textarea>
+
+          <input type="hidden" id="field-soup" name="soup" value="">
+          <input type="hidden" id="field-main" name="main" value="">
+          <input type="hidden" id="field-salad" name="salad" value="">
+          <input type="hidden" id="field-drink" name="drink" value="">
+          <input type="hidden" id="field-dessert" name="dessert" value="">
+        </div>
+
+        <div class="order__block">
+          <h3 class="order__title">Ваши данные</h3>
+
+          <label class="order__label" for="name">Имя</label>
+          <input class="order__input" type="text" id="name" name="name" required>
+
+          <label class="order__label" for="email">Email</label>
+          <input class="order__input" type="email" id="email" name="email" required>
+
+          <label class="order__check">
+            <input type="checkbox" name="subscribe" checked> Получать информацию о скидках
+          </label>
+
+          <label class="order__label" for="phone">Телефон</label>
+          <input class="order__input" type="tel" id="phone" name="phone" required>
+
+          <label class="order__label" for="address">Адрес доставки</label>
+          <input class="order__input" type="text" id="address" name="address" required>
+
+          <p class="order__note">Доставка осуществляется только по Москве</p>
+
+          <fieldset class="order__fieldset">
+            <legend class="order__legend">Время доставки</legend>
+            <label class="order__check">
+              <input type="radio" name="delivery" value="asap" checked> Как можно скорее
+            </label>
+            <label class="order__check">
+              <input type="radio" name="delivery" value="time"> К указанному времени
+            </label>
+          </fieldset>
+
+          <label class="order__label" for="delivery_time">Время</label>
+          <input class="order__input" type="time" id="delivery_time" name="delivery_time" min="07:00" max="23:00" step="300">
+
+          <p class="order__note">Доступное время доставки с 7:00 до 23:00</p>
+
+          <div class="order__buttons">
+            <button class="order__button" type="reset">Сбросить</button>
+            <button class="order__button order__button_primary" type="submit">Отправить</button>
+          </div>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer id="contacts">
+    <p>Адрес: Москва, ул. Тверская, д. 67</p>
+    <p>Телефон: <a href="tel:+79245401877">+7 (924) 540-18-77</a></p>
+    <p>Почта: <a href="mailto:theelderdragonking@gmail.com">theelderdragonking@gmail.com</a></p>
+    <p>Работаем ежедневно с 9:00 до 21:00</p>
+  </footer>
+
+  <script src="dishes.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
