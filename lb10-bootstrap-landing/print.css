@@ -1,0 +1,32 @@
+nav,
+.filters,
+.dish__button,
+.order,
+.cart-panel {
+  display: none;
+}
+
+body {
+  color: #000000;
+  background-color: #ffffff;
+}
+
+header,
+footer {
+  color: #000000;
+  background-color: #ffffff;
+}
+
+.dishes {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.dish {
+  border: 1px solid #cccccc;
+  filter: none;
+  break-inside: avoid;
+}
+
+.dish img {
+  border-radius: 10px;
+}

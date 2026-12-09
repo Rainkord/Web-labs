@@ -1,0 +1,228 @@
+.orders {
+  margin-bottom: 40px;
+}
+
+.orders__message {
+  margin: 20px 0;
+  color: #777;
+}
+
+.orders__table-wrap {
+  margin-top: 20px;
+  overflow-x: auto;
+}
+
+.orders__table {
+  width: 100%;
+  min-width: 760px;
+  border-collapse: collapse;
+  background-color: #fff;
+}
+
+.orders__table th,
+.orders__table td {
+  padding: 14px 12px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid #ddd;
+}
+
+.orders__table th {
+  font-weight: 500;
+  color: #666;
+}
+
+.orders__composition {
+  max-width: 360px;
+}
+
+.orders__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.order-action {
+  padding: 0;
+  font-family: inherit;
+  font-size: 14px;
+  color: tomato;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.order-action:hover {
+  text-decoration: underline;
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background-color: rgba(0, 0, 0, 0.45);
+}
+
+.modal[hidden] {
+  display: none;
+}
+
+.modal__box {
+  position: relative;
+  width: 100%;
+  max-width: 720px;
+  max-height: 90vh;
+  padding: 25px;
+  overflow-y: auto;
+  background-color: #fff;
+  border-radius: 15px;
+}
+
+.modal__close {
+  position: absolute;
+  top: 8px;
+  right: 14px;
+  padding: 0;
+  font-size: 30px;
+  line-height: 1;
+  color: #777;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.modal__title {
+  margin: 0 40px 20px 0;
+  font-size: 24px;
+}
+
+.modal__info {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 8px 15px;
+  margin: 0 0 20px;
+}
+
+.modal__info dt {
+  color: #777;
+}
+
+.modal__info dd {
+  margin: 0;
+}
+
+.modal__section-title {
+  margin: 20px 0 10px;
+  font-size: 18px;
+}
+
+.modal__order-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 6px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.modal__order-total {
+  margin-top: 12px;
+  font-size: 18px;
+}
+
+.modal__form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 20px;
+}
+
+.modal__field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.modal__field_full {
+  grid-column: 1 / -1;
+}
+
+.modal__field label {
+  font-weight: 500;
+}
+
+.modal__field input,
+.modal__field textarea {
+  padding: 8px 10px;
+  font-family: inherit;
+  font-size: 16px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+.modal__field input[type="radio"] {
+  width: auto;
+}
+
+.modal__radio {
+  display: flex;
+  gap: 15px;
+  padding-top: 5px;
+}
+
+.modal__radio label {
+  display: flex;
+  gap: 5px;
+  font-weight: 400;
+}
+
+.modal__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.modal__button {
+  padding: 10px 25px;
+  font-family: inherit;
+  font-size: 16px;
+  background-color: #f1eee9;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.modal__button_primary {
+  color: #fff;
+  background-color: tomato;
+}
+
+.modal__button_primary:hover {
+  background-color: #e85d04;
+}
+
+@media (max-width: 700px) {
+  .modal {
+    padding: 10px;
+  }
+
+  .modal__box {
+    padding: 20px 15px;
+  }
+
+  .modal__info {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+
+  .modal__info dd {
+    margin-bottom: 8px;
+  }
+
+  .modal__form {
+    grid-template-columns: 1fr;
+  }
+}
